@@ -1,13 +1,33 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repository": "DreamCo-Technologies/dreamco-go-cloud",
-  "capability_domain": "Cloud health and capability discovery API",
+  "capability_domain": "Go applications; REST/gRPC APIs; microservices; cloud-native applications.",
   "implementation_language": "go",
   "version": "0.1.0",
   "status": "foundation",
+  "readiness": "review_pending",
+  "entrypoint": "main.go",
+  "capability_ids": [
+    "cloud.go.health_api"
+  ],
+  "planned_scope": "Go applications; REST/gRPC APIs; microservices; cloud-native applications.",
+  "implemented_capabilities": [
+    "HTTP health endpoint",
+    "Versioned capability discovery endpoint"
+  ],
   "buddy_integration": {
-    "discovery": "read-only manifest discovery",
-    "credentials": "none for local CI",
-    "execution_mode": "explicit opt-in; no autonomous production or hardware actions"
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous hardware, cloud deployment, or production writes"
+  },
+  "validation": {
+    "pull_request_ci": true,
+    "unit_tests": true,
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing CI",
+      "domain owner review",
+      "approved immutable commit SHA"
+    ]
   }
 }
