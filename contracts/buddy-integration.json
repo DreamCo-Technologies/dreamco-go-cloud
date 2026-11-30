@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-go-cloud",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "cloud.capability_health",
+  "capability_id": "cloud.go.health_api",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
