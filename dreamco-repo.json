@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "repository": "DreamCo-Technologies/dreamco-go-cloud",
+  "capability_domain": "Cloud health and capability discovery API",
+  "implementation_language": "go",
+  "version": "0.1.0",
+  "status": "foundation",
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery",
+    "credentials": "none for local CI",
+    "execution_mode": "explicit opt-in; no autonomous production or hardware actions"
+  }
+}
