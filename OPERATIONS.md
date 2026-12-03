@@ -7,3 +7,8 @@ Buddy must discover this repository through dreamco-repo.json and a reviewed ada
 Local tests: go test ./... && go vet ./...
 
 Release only after all CI checks pass, API contracts are reviewed, and the central registry pins the approved commit SHA.
+
+
+## Buddy capability manifest
+
+`.dreamco/capability.json` declares the current Go health and capability-discovery endpoints. The service does not yet accept specialist tasks, execute work for Buddy, or return signed task results; those functions remain pending central contract and adapter implementation.

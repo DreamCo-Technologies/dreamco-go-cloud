@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "main.go",
   "capability_ids": [
-    "cloud.go.health_api"
+    "dreamco.go_cloud"
   ],
   "planned_scope": "Go applications; REST/gRPC APIs; microservices; cloud-native applications.",
   "implemented_capabilities": [
