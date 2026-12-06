@@ -12,13 +12,13 @@ import (
 )
 
 type Envelope struct {
-	Schema string \`json:"schema"\`
-	TaskID string \`json:"task_id"\`
-	TargetRepository string \`json:"target_repository"\`
-	Objective string \`json:"objective"\`
-	IssuedAt string \`json:"issued_at"\`
-	Inputs map[string]any \`json:"inputs"\`
-	Signature string \`json:"signature"\`
+	Schema string `json:"schema"`
+	TaskID string `json:"task_id"`
+	TargetRepository string `json:"target_repository"`
+	Objective string `json:"objective"`
+	IssuedAt string `json:"issued_at"`
+	Inputs map[string]any `json:"inputs"`
+	Signature string `json:"signature"`
 }
 
 func canonical(e Envelope) ([]byte, error) {
