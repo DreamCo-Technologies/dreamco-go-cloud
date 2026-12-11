@@ -5,9 +5,9 @@
   "name": "dreamco-go-cloud",
   "capability_id": "dreamco.go_cloud",
   "domain": "cloud_services",
-  "summary": "Go-based cloud services, backend components, and service integrations.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Go HTTP task-intake service with strict bounded JSON, repository-bound HMAC-SHA256 envelopes, freshness checks, health/readiness, timeouts, and graceful shutdown.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,23 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "cmd/server",
+      "gateway.NewHandler",
+      "gateway.VerifyAt"
+    ],
+    "supported_operations": [
+      "authenticated_buddy_task_intake",
+      "repository_bound_hmac_verification",
+      "health_and_readiness",
+      "graceful_http_server_shutdown"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.go_cloud",
-      "description": "Go-based cloud services, backend components, and service integrations.",
-      "status": "catalogued",
+      "description": "Bounded Go HTTP intake gateway and secure server lifecycle; accepted tasks are not executed.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +49,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "A runnable local-first HTTP gateway is implemented. It only returns ACCEPTED_NOT_EXECUTED and does not execute jobs or call providers. Production verification remains false; TLS termination, deployment configuration, secret-manager integration, persistence, monitoring, and independent operational review remain required."
 }
