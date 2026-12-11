@@ -13,12 +13,12 @@ import (
 )
 
 const (
-	EnvelopeSchema = "dreamco.buddy_envelope.v1"
-	maxTaskIDBytes = 128
+	EnvelopeSchema    = "dreamco.buddy_envelope.v1"
+	maxTaskIDBytes    = 128
 	maxObjectiveBytes = 8000
-	maxInputFields = 64
-	maxEnvelopeAge = 15 * time.Minute
-	maxFutureSkew = 5 * time.Minute
+	maxInputFields    = 64
+	maxEnvelopeAge    = 15 * time.Minute
+	maxFutureSkew     = 5 * time.Minute
 )
 
 type Envelope struct {
