@@ -1,0 +1,51 @@
+name: Starter model check
+
+# The Go starter model must give the same answer as the Python reference
+# in Dreamcobots (same tokenizer, same loss, readable checkpoints both ways).
+on:
+  pull_request:
+    paths: ["starter_model/**", ".github/workflows/starter-model-check.yml", ".github/workflows/starter-model-training.yml"]
+  push:
+    branches: [main]
+    paths: ["starter_model/**", ".github/workflows/starter-model-check.yml", ".github/workflows/starter-model-training.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starter-model-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  same-answer:
+    name: Same answer as the Python reference
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out Dreamcobots (reference model, rights registry, training text)
+        uses: actions/checkout@v4
+        with:
+          repository: DreamCo-Technologies/Dreamcobots
+          path: dreamcobots
+          persist-credentials: false
+          sparse-checkout: |
+            starter_models
+            tools/starter_model
+            data/training
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy for the Python reference
+        run: python -m pip install "numpy>=1.26,<3"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: false
+      - name: Build the Go starter model
+        run: mkdir -p starter_model/bin && (cd starter_model && go build -o bin/starter .)
+      - name: Check against the Python reference
+        run: python starter_model/train_in_repo.py check --language "Go" --program starter_model/bin/starter --dreamcobots dreamcobots
